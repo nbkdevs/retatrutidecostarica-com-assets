@@ -1,0 +1,13 @@
+[package]
+name = "cr_coa_purity_verifier"
+version = "1.0.0"
+edition = "2021"
+description = "Certificate of Analysis (COA) verifier for HPLC purity %, MS ppm mass accuracy, and net vial mass variance."
+license = "MIT"
+homepage = "https://retatrutidecostarica.com/about-us/"
+repository = "https://github.com/nbkdevs/cr-coa-purity-verifier"
+readme = "README.md"
+keywords = ["chemistry", "laboratory", "hplc", "coa", "analytics"]
+categories = ["science"]
+
+[dependencies]

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Lab Vial Stability Planner</title>
+  <style>
+    body { width: 350px; margin: 0; padding: 14px; background: #0b1120; color: #f1f5f9; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    h1 { font-size: 1rem; margin: 0 0 4px; color: #60a5fa; }
+    p.sub { font-size: 0.78rem; color: #94a3b8; margin: 0 0 10px; }
+    label { display: block; font-size: 0.75rem; color: #cbd5e1; margin-bottom: 3px; }
+    input, select { width: 100%; box-sizing: border-box; background: #131c31; color: #f8fafc; border: 1px solid #24324f; border-radius: 6px; padding: 6px; font-size: 0.84rem; margin-bottom: 8px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button { width: 100%; background: #60a5fa; color: #0b1120; border: none; border-radius: 6px; padding: 8px; font-weight: 700; cursor: pointer; }
+    .out { margin-top: 10px; background: #131c31; border: 1px solid #24324f; border-radius: 8px; padding: 10px; font-size: 0.82rem; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.74rem; }
+    .LOW { background: #14532d; color: #86efac; }
+    .MODERATE { background: #78350f; color: #fde68a; }
+    .HIGH { background: #7f1d1d; color: #fca5a5; }
+    .disc { font-size: 0.7rem; color: #64748b; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Lab Vial Stability Planner</h1>
+  <p class="sub">Offline storage window &amp; freeze-thaw risk estimator</p>
+  <div class="row">
+    <div>
+      <label for="state">State</label>
+      <select id="state">
+        <option value="lyophilized">Lyophilized</option>
+        <option value="reconstituted" selected>Reconstituted</option>
+      </select>
+    </div>
+    <div>
+      <label for="temp">Storage Tier</label>
+      <select id="temp">
+        <option value="-20">-20 °C</option>
+        <option value="4" selected>2–8 °C</option>
+        <option value="22">20–25 °C</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div><label for="days">Days Elapsed</label><input id="days" type="number" value="7" min="0" /></div>
+    <div><label for="cycles">Freeze-Thaw Cycles</label><input id="cycles" type="number" value="1" min="0" /></div>
+  </div>
+  <button id="go">Calculate Stability</button>
+  <div class="out" id="out"></div>
+  <p class="disc">For laboratory research use only. Not medical advice. Works 100% offline with zero data collection.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

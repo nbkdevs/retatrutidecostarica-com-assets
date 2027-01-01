@@ -1,0 +1,39 @@
+{
+  "name": "cr-coa-purity-verifier",
+  "displayName": "COA Purity & Mass-Spec Verifier",
+  "description": "Verify analytical laboratory Certificate of Analysis (COA) JSON records for HPLC purity %, MS ppm error, and net vial mass variance.",
+  "version": "1.0.0",
+  "publisher": "nbkdevs",
+  "license": "MIT",
+  "homepage": "https://retatrutidecostarica.com/about-us/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nbkdevs/cr-coa-purity-verifier.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "laboratory",
+    "coa",
+    "hplc",
+    "mass-spec",
+    "chemistry",
+    "qc"
+  ],
+  "activationEvents": [
+    "onCommand:coaPurityVerifier.verifySelection"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "coaPurityVerifier.verifySelection",
+        "title": "COA Purity Verifier: Verify Lot Record"
+      }
+    ]
+  }
+}

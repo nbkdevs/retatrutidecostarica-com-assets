@@ -1,0 +1,29 @@
+{
+  "name": "crresearchlab/coldbox-transit-log",
+  "description": "Cold-chain 2-8 C shipment excursion evaluator, Mean Kinetic Temperature (MKT) calculator, and lab vial bulk-tier estimator.",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://retatrutidecostarica.com/our-locations/",
+  "keywords": [
+    "laboratory",
+    "cold-chain",
+    "mkt",
+    "temperature",
+    "logistics",
+    "chemistry"
+  ],
+  "authors": [
+    {
+      "name": "NBK Devs",
+      "email": "nbkdevs@gmail.com"
+    }
+  ],
+  "require": {
+    "php": ">=8.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "CrResearchLab\\ColdboxTransitLog\\": "packages/packagist/src/"
+    }
+  }
+}

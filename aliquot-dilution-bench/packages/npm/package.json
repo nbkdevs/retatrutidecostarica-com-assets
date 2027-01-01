@@ -1,0 +1,30 @@
+{
+  "name": "aliquot-dilution-bench",
+  "version": "1.0.0",
+  "description": "Analytical laboratory stock concentration, aliquot transfer volume, and serial dilution planner.",
+  "main": "index.js",
+  "bin": {
+    "aliquot-dilution-bench": "bin/cli.js"
+  },
+  "scripts": {
+    "test": "node test/test.js"
+  },
+  "keywords": [
+    "laboratory",
+    "dilution",
+    "aliquot",
+    "chemistry",
+    "concentration",
+    "reagent"
+  ],
+  "author": "NBK Devs",
+  "license": "MIT",
+  "homepage": "https://retatrutidecostarica.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nbkdevs/aliquot-dilution-bench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nbkdevs/aliquot-dilution-bench/issues"
+  }
+}

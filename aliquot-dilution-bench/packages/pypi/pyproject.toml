@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aliquot-dilution-bench"
+version = "1.0.0"
+description = "Analytical laboratory stock concentration, aliquot transfer volume, and serial dilution planner."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "NBK Devs", email = "nbkdevs@gmail.com"}]
+keywords = ["laboratory", "dilution", "aliquot", "chemistry", "reagent"]
+
+[project.urls]
+Homepage = "https://retatrutidecostarica.com/"
+Repository = "https://github.com/nbkdevs/aliquot-dilution-bench"
+
+[project.scripts]
+aliquot-dilution-bench = "aliquot_dilution_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

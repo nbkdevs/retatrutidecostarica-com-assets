@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lyo Stability Planner — Lab Reagent Storage &amp; Freeze-Thaw Calculator</title>
+  <style>
+    :root { --bg: #0b1120; --card: #131c31; --border: #24324f; --text: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa; --ok: #22c55e; --warn: #f59e0b; --high: #ef4444; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 28px 16px; }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    header { margin-bottom: 22px; }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; color: #e2e8f0; }
+    .sub { margin: 0; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+    input, select { width: 100%; background: #0b1120; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.95rem; }
+    .actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+    button { background: var(--accent); color: #0b1120; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+    button.sec { background: #1e293b; color: #e2e8f0; border: 1px solid var(--border); }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+    .metric { background: #0b1120; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .metric .k { font-size: 0.78rem; color: var(--muted); }
+    .metric .v { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .LOW { color: var(--ok); } .MODERATE { color: var(--warn); } .HIGH { color: var(--high); }
+    pre { background: #0b1120; border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 0.82rem; color: #cbd5e1; }
+    footer { color: var(--muted); font-size: 0.84rem; margin-top: 24px; border-top: 1px solid var(--border); padding-top: 14px; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Lyo Stability Planner</h1>
+      <p class="sub">Lyophilized &amp; Reconstituted Laboratory Reagent Storage, Shelf-Life &amp; Freeze-Thaw Evaluator</p>
+    </header>
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="lot">Lot / Box Coordinate</label>
+          <input id="lot" type="text" value="LOT-2026-B14 / BOX-A3" />
+        </div>
+        <div>
+          <label for="state">Physical State</label>
+          <select id="state">
+            <option value="lyophilized">Lyophilized Powder</option>
+            <option value="reconstituted" selected>Reconstituted Stock</option>
+          </select>
+        </div>
+        <div>
+          <label for="temp">Storage Tier</label>
+          <select id="temp">
+            <option value="-20">-20 °C Freezer</option>
+            <option value="4" selected>2–8 °C Refrigerator</option>
+            <option value="22">20–25 °C Ambient</option>
+          </select>
+        </div>
+        <div>
+          <label for="days">Days Since Prep / Receipt</label>
+          <input id="days" type="number" value="9" min="0" />
+        </div>
+        <div>
+          <label for="cycles">Freeze-Thaw Cycles</label>
+          <input id="cycles" type="number" value="1" min="0" />
+        </div>
+        <div>
+          <label for="conc">Stock Concentration (mg/mL)</label>
+          <input id="conc" type="number" value="10" step="0.5" min="0.1" />
+        </div>
+      </div>
+      <div class="actions">
+        <button id="evalBtn">Evaluate Stability</button>
+        <button id="csvBtn" class="sec">Copy CSV Label Row</button>
+      </div>
+      <div class="metrics" id="metrics"></div>
+      <pre id="csvOut"></pre>
+    </div>
+    <footer>
+      <p><strong>Disclaimer:</strong> For laboratory research use only. Not medical advice.</p>
+      <p>Reference: <a href="https://retatrutidecostarica.com/">research peptides in Costa Rica</a> · <a href="https://github.com/nbkdevs/lyo-stability-planner">GitHub Repository</a></p>
+    </footer>
+  </div>
+  <script>
+    const WINDOWS = {
+      lyophilized: { "-20": 730, "4": 180, "22": 14 },
+      reconstituted: { "-20": 90, "4": 28, "22": 1 }
+    };
+    function evaluate() {
+      const lot = document.getElementById("lot").value.trim() || "UNLABELED";
+      const state = document.getElementById("state").value;
+      const temp = document.getElementById("temp").value;
+      const days = Math.max(0, Number(document.getElementById("days").value || 0));
+      const cycles = Math.max(0, Number(document.getElementById("cycles").value || 0));
+      const conc = Number(document.getElementById("conc").value || 10);
+      const maxDays = WINDOWS[state][temp];
+      const remaining = Math.max(0, maxDays - days);
+      let risk = "LOW";
+      if (cycles >= 4 || remaining === 0 || (state === "reconstituted" && temp === "22")) risk = "HIGH";
+      else if (cycles >= 2 || remaining <= Math.round(maxDays * 0.2)) risk = "MODERATE";
+      const guidance = state === "lyophilized"
+        ? "Store desiccated at -20 °C for long-term archival stability."
+        : (cycles >= 2 ? "Split into single-assay micro-aliquots to prevent further freeze-thaw cycles." : "Keep refrigerated at 2–8 °C protected from light.");
+
+      document.getElementById("metrics").innerHTML =
+        '<div class="metric"><div class="k">Stability Risk</div><div class="v ' + risk + '">' + risk + '</div></div>' +
+        '<div class="metric"><div class="k">Nominal Window</div><div class="v">' + maxDays + ' days</div></div>' +
+        '<div class="metric"><div class="k">Remaining Window</div><div class="v">' + remaining + ' days</div></div>' +
+        '<div class="metric"><div class="k">Freeze-Thaw Cycles</div><div class="v">' + cycles + '</div></div>';
+      document.getElementById("csvOut").textContent =
+        "lot_box,state,storage_c,conc_mg_ml,days_elapsed,remaining_days,freeze_thaw_cycles,risk,note\n" +
+        [lot, state, temp, conc, days, remaining, cycles, risk, '"' + guidance + '"'].join(",");
+    }
+    document.getElementById("evalBtn").addEventListener("click", evaluate);
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("csvOut").textContent);
+    });
+    evaluate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "Quiet Lab Teal",
+  "version": "1.0.0",
+  "description": "A calm laboratory-inspired theme with deep teal, soft mint and clean off-white tones.",
+  "homepage_url": "https://retatrutidecostarica.com/",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "theme": {
+    "colors": {
+      "frame": [
+        18,
+        63,
+        61
+      ],
+      "frame_inactive": [
+        43,
+        83,
+        79
+      ],
+      "toolbar": [
+        243,
+        248,
+        245
+      ],
+      "tab_text": [
+        24,
+        48,
+        46
+      ],
+      "tab_background_text": [
+        224,
+        239,
+        232
+      ],
+      "bookmark_text": [
+        35,
+        76,
+        70
+      ],
+      "background_tab": [
+        30,
+        86,
+        81
+      ],
+      "ntp_background": [
+        230,
+        241,
+        235
+      ],
+      "ntp_text": [
+        24,
+        48,
+        46
+      ],
+      "ntp_link": [
+        9,
+        107,
+        101
+      ],
+      "button_background": [
+        230,
+        241,
+        235
+      ]
+    }
+  }
+}

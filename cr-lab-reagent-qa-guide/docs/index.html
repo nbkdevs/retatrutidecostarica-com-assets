@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratory Reagent Quality Reference</title>
+<meta name="description" content="Reference for reviewing analytical certificates, calculating dilutions, auditing cold-chain shipments and recording reagent storage.">
+<link rel="canonical" href="https://nbkdevs.github.io/cr-lab-reagent-qa-guide/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f7;color:#18302e;font:17px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#123f3d;color:#fff;padding:42px 20px}header div,main,footer div{max-width:880px;margin:auto}
+h1{margin:0 0 10px;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2}header p{margin:0;color:#d8ece7}
+nav{margin-top:24px;display:flex;gap:16px;flex-wrap:wrap}nav a{color:#fff}
+main{padding:28px 20px}section{background:#fff;border:1px solid #dce6e2;border-radius:12px;padding:22px 26px;margin-bottom:20px}
+h2{margin:0 0 12px;font-size:1.4rem}a{color:#096b65}code{background:#eef4f2;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.table{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.93rem}th,td{text-align:left;padding:10px;border-bottom:1px solid #dce6e2}
+th{background:#eef4f2}label{display:block;font-weight:600;font-size:.9rem}input{width:100%;padding:8px;border:1px solid #a9bfba;border-radius:6px;font:inherit}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+button{background:#12665e;color:white;border:0;border-radius:6px;padding:9px 16px;font:inherit;cursor:pointer}
+footer{padding:10px 20px 36px;color:#415955}output{display:block;margin-top:14px;font-weight:600}
+</style>
+</head>
+<body>
+<header><div><h1>Laboratory Reagent Quality Reference</h1>
+<p>A practical reference for documenting incoming research reagents and preparing analytical standards.</p>
+<nav><a href="#certificates">Certificates</a><a href="#dilutions">Dilutions</a><a href="#transit">Transit</a><a href="#storage">Storage</a></nav>
+</div></header>
+<main>
+<section><h2>Receiving a new lot</h2>
+<p>Compare the lot identifier on each container with its Certificate of Analysis (COA). Record the receipt date, container condition and storage location. Keep any material with mismatched or incomplete documentation separate until your laboratory resolves the discrepancy.</p>
+<p>Resource: <a href="https://retatrutidecostarica.com/">research peptides in Costa Rica</a>.</p></section>
+
+<section id="certificates"><h2>Reviewing an analytical certificate</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>What to review</th></tr></thead>
+<tbody>
+<tr><td>Lot identifier</td><td>Match the certificate to the container label and the receiving record.</td></tr>
+<tr><td>HPLC purity</td><td>Check the method, detection wavelength and peak-area calculation. Compare the result with the acceptance criterion in your laboratory's procedure.</td></tr>
+<tr><td>Mass spectrometry</td><td>Compare like-for-like values, such as neutral monoisotopic masses. Convert multiply charged ion signals before comparing observed and expected masses.</td></tr>
+<tr><td>Net content</td><td>Distinguish chromatographic purity from the measured amount of material. Water and counterions can affect net content.</td></tr>
+<tr><td>Documentation</td><td>Record the testing laboratory, analysis date and retest or expiry date.</td></tr>
+</tbody></table></div>
+<p>Mass error in ppm = <code>(observed mass − expected mass) / expected mass × 1,000,000</code>.</p>
+<p>Example: an observed mass of 1,000.02 Da against an expected 1,000.00 Da gives an error of 20 ppm. Use the tolerances specified for your method. An acceptable calculation checks consistency; it does not authenticate the certificate.</p></section>
+
+<section id="dilutions"><h2>Preparing analytical dilutions</h2>
+<p>For a single dilution, use <code>C1 × V1 = C2 × V2</code>. A 20 mg sample brought to a final volume of 2 mL has a concentration of 10 mg/mL, or 10,000 µg/mL. To prepare 1,000 µL at 500 µg/mL, use 50 µL of that stock and make up to the final volume.</p>
+<p>If a transfer is smaller than the calibrated range of your pipette, prepare an intermediate dilution. Label each standard with its lot, concentration, solvent and preparation date.</p>
+<h3>Dilution calculator</h3>
+<div class="fields">
+<div><label for="c1">Stock concentration (µg/mL)</label><input id="c1" type="number" min="0" step="any" value="10000"></div>
+<div><label for="c2">Target concentration (µg/mL)</label><input id="c2" type="number" min="0" step="any" value="500"></div>
+<div><label for="v2">Final volume (µL)</label><input id="v2" type="number" min="0" step="any" value="1000"></div>
+</div>
+<button id="calc" type="button">Calculate</button>
+<output id="result" aria-live="polite"></output></section>
+
+<section id="transit"><h2>Auditing temperature-controlled shipments</h2>
+<p>Record the shipment identifier, logger identifier, reading interval and time zone. Set the acceptable range from the material's documentation; 2–8 °C is a common refrigerated range. Note each excursion's start, end, minimum or maximum temperature and cumulative duration.</p>
+<p>Mean kinetic temperature weights warmer periods more heavily than an arithmetic average:</p>
+<p><code>MKT (K) = (−ΔH/R) / ln[Σ(tᵢ × exp(−ΔH/(R × Tᵢ))) / Σtᵢ]</code></p>
+<p>Use temperatures in kelvin (K = °C + 273.15). The MKT of a constant series equals that constant temperature. Use equal weights if the logger samples at a fixed interval.</p>
+<p>An acceptable MKT does not cancel out an excursion. Quarantine or release the material according to the manufacturer's data and your laboratory's written procedure, and record the decision.</p></section>
+
+<section id="storage"><h2>Recording storage and routine checks</h2>
+<ul>
+<li>Follow the storage conditions and expiry or retest dates supplied for the specific material. Keep records separate for dry and dissolved forms.</li>
+<li>Include the freezer or refrigerator, shelf, box and position on the storage record.</li>
+<li>Log preparation dates, aliquoting and freeze-thaw cycles.</li>
+<li>Review materials approaching their retest date and use eligible earlier-expiring lots first.</li>
+</ul>
+<h3>Suggested record fields</h3>
+<p><code>lot_id, received_on, coa_reference, storage_location, storage_temperature, prepared_on, review_on, status, reviewed_by</code></p>
+<p>Example status values: received, in review, released for analysis, quarantined, depleted.</p></section>
+</main>
+<footer><div>For laboratory research use only. Not medical advice.<br><a href="https://github.com/nbkdevs/cr-lab-reagent-qa-guide">Source on GitHub</a></div></footer>
+<script>
+function calculate(){
+ const c1=Number(document.getElementById('c1').value),c2=Number(document.getElementById('c2').value),v2=Number(document.getElementById('v2').value);
+ const out=document.getElementById('result');
+ if(![c1,c2,v2].every(x=>Number.isFinite(x)&&x>0)||c2>c1){out.textContent='Enter positive values; the target concentration must not exceed the stock concentration.';return;}
+ const v=c2*v2/c1;
+ out.textContent='Stock: '+Number(v.toFixed(3))+' µL; make up to '+v2+' µL (approximately '+Number((v2-v).toFixed(3))+' µL diluent for additive volumes).';
+}
+document.getElementById('calc').addEventListener('click',calculate);calculate();
+</script>
+</body></html>

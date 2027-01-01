@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Lab Vial Stability Planner",
+  "version": "1.0.0",
+  "description": "Offline laboratory planner for lyophilized and reconstituted vial storage windows, freeze-thaw risk, and CSV box labels.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Lab Vial Stability Planner",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "lyo-stability-planner@nbkdevs.github.io",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

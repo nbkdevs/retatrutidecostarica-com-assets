@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Coldbox Transit Log — 2–8 °C Excursion &amp; MKT Auditor</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --fail: #ef4444; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    .sub { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
+    .card { background: var(--card); border-radius: 12px; padding: 18px; margin-bottom: 16px; border: 1px solid #334155; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    input, textarea { width: 100%; background: #0f172a; color: var(--text); border: 1px solid #334155; border-radius: 8px; padding: 10px; font-size: 0.95rem; margin-bottom: 12px; }
+    button { background: var(--accent); color: #0f172a; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+    .stat { background: #0f172a; border-radius: 8px; padding: 12px; border: 1px solid #334155; }
+    .stat .k { font-size: 0.78rem; color: var(--muted); }
+    .stat .v { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .PASS { color: var(--ok); } .WARN { color: var(--warn); } .QUARANTINE { color: var(--fail); }
+    footer { color: var(--muted); font-size: 0.82rem; margin-top: 20px; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Coldbox Transit Log</h1>
+    <p class="sub">2–8 °C Cold-Chain Excursion &amp; Arrhenius Mean Kinetic Temperature (MKT) Auditor</p>
+    <div class="card">
+      <label for="readings">Temperature readings (°C, comma-separated)</label>
+      <textarea id="readings" rows="2">4.1, 4.6, 5.2, 6.4, 8.7, 5.8, 4.9</textarea>
+      <label for="interval">Sampling interval (minutes)</label>
+      <input id="interval" type="number" value="30" min="1" />
+      <button id="runBtn">Audit Shipment</button>
+      <div class="grid" id="out"></div>
+    </div>
+    <footer>
+      <p>For laboratory research use only. Not medical advice.</p>
+      <p>Reference: <a href="https://retatrutidecostarica.com/our-locations/" rel="noopener">Costa Rica peptide delivery</a> · <a href="https://github.com/nbkdevs/coldbox-transit-log" rel="noopener">GitHub</a></p>
+    </footer>
+  </div>
+  <script>
+    async function run() {
+      const readings = document.getElementById("readings").value.split(/[,\s]+/).map(Number).filter(Number.isFinite);
+      const intervalMinutes = Number(document.getElementById("interval").value || 30);
+      const res = await fetch("/api/audit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ readings, intervalMinutes }) });
+      const d = await res.json();
+      document.getElementById("out").innerHTML =
+        '<div class="stat"><div class="k">Verdict</div><div class="v ' + d.verdict + '">' + d.verdict + '</div></div>' +
+        '<div class="stat"><div class="k">Arrhenius MKT</div><div class="v">' + d.mktC + ' °C</div></div>' +
+        '<div class="stat"><div class="k">Min / Peak</div><div class="v">' + d.minC + ' / ' + d.peakC + ' °C</div></div>' +
+        '<div class="stat"><div class="k">Excursion Time</div><div class="v">' + d.excursionMinutes + ' min</div></div>';
+    }
+    document.getElementById("runBtn").addEventListener("click", run);
+    run();
+  </script>
+</body>
+</html>
